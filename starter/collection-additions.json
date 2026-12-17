@@ -1,0 +1,35 @@
+{
+  "info": {
+    "name": "Day 72 close-six-items additions",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET restaurant dishes page",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/restaurants/1/dishes?limit=20&offset=0"
+      }
+    },
+    {
+      "name": "PATCH own dish",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{staffToken}}" }],
+        "url": "{{baseUrl}}/dishes/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"priceSantim\": 12500\n}"
+        }
+      }
+    },
+    {
+      "name": "POST logout",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/auth/logout"
+      }
+    }
+  ]
+}

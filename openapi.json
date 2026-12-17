@@ -1,0 +1,1618 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1": {
+      "get": {
+        "operationId": "AppController_getHello_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Get hello message",
+        "tags": [
+          "App"
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "AppController_health_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request or validation failure"
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid"
+          },
+          "403": {
+            "description": "Caller is not authorized for this operation"
+          },
+          "404": {
+            "description": "Requested resource was not found"
+          },
+          "422": {
+            "description": "Request is well-formed but violates a domain rule"
+          },
+          "500": {
+            "description": "Unexpected server failure"
+          }
+        },
+        "tags": [
+          "App"
+        ]
+      }
+    },
+    "/api/v1/_dev/block": {
+      "get": {
+        "operationId": "DevController_block_v1",
+        "parameters": [
+          {
+            "name": "ms",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request or validation failure"
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid"
+          },
+          "403": {
+            "description": "Caller is not authorized for this operation"
+          },
+          "404": {
+            "description": "Requested resource was not found"
+          },
+          "422": {
+            "description": "Request is well-formed but violates a domain rule"
+          },
+          "500": {
+            "description": "Unexpected server failure"
+          }
+        },
+        "summary": "Block the event loop to demonstrate lag",
+        "tags": [
+          "Dev"
+        ]
+      }
+    },
+    "/api/v1/_dev/block-worker": {
+      "get": {
+        "operationId": "DevController_blockWorker_v1",
+        "parameters": [
+          {
+            "name": "ms",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request or validation failure"
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid"
+          },
+          "403": {
+            "description": "Caller is not authorized for this operation"
+          },
+          "404": {
+            "description": "Requested resource was not found"
+          },
+          "422": {
+            "description": "Request is well-formed but violates a domain rule"
+          },
+          "500": {
+            "description": "Unexpected server failure"
+          }
+        },
+        "summary": "Run the same CPU-bound work in a worker thread",
+        "tags": [
+          "Dev"
+        ]
+      }
+    },
+    "/api/v1/_dev/boom": {
+      "get": {
+        "operationId": "DevController_boom_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "summary": "Force an error for development",
+        "tags": [
+          "Dev"
+        ]
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "AuthController_register_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              },
+              "example": {
+                "email": "customer@addiseats.test",
+                "password": "Password123!"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure"
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid"
+          },
+          "403": {
+            "description": "Caller is not authorized for this operation"
+          },
+          "404": {
+            "description": "Requested resource was not found"
+          },
+          "422": {
+            "description": "Request is well-formed but violates a domain rule"
+          },
+          "500": {
+            "description": "Unexpected server failure"
+          }
+        },
+        "summary": "Register a customer",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "AuthController_login_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              },
+              "example": {
+                "email": "customer@addiseats.test",
+                "password": "Password123!"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request or validation failure"
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid"
+          },
+          "403": {
+            "description": "Caller is not authorized for this operation"
+          },
+          "404": {
+            "description": "Requested resource was not found"
+          },
+          "422": {
+            "description": "Request is well-formed but violates a domain rule"
+          },
+          "500": {
+            "description": "Unexpected server failure"
+          }
+        },
+        "summary": "Login with email and password",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshDto"
+              },
+              "example": {
+                "refreshToken": "replace-with-a-valid-token"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request or validation failure"
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid"
+          },
+          "403": {
+            "description": "Caller is not authorized for this operation"
+          },
+          "404": {
+            "description": "Requested resource was not found"
+          },
+          "422": {
+            "description": "Request is well-formed but violates a domain rule"
+          },
+          "500": {
+            "description": "Unexpected server failure"
+          }
+        },
+        "summary": "Rotate access and refresh tokens",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "AuthController_me_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure"
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid"
+          },
+          "403": {
+            "description": "Caller is not authorized for this operation"
+          },
+          "404": {
+            "description": "Requested resource was not found"
+          },
+          "422": {
+            "description": "Request is well-formed but violates a domain rule"
+          },
+          "500": {
+            "description": "Unexpected server failure"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Return the authenticated user",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout_v1",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request or validation failure"
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid"
+          },
+          "403": {
+            "description": "Caller is not authorized for this operation"
+          },
+          "404": {
+            "description": "Requested resource was not found"
+          },
+          "422": {
+            "description": "Request is well-formed but violates a domain rule"
+          },
+          "500": {
+            "description": "Unexpected server failure"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Revoke the authenticated user refresh token",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/restaurants": {
+      "get": {
+        "operationId": "RestaurantsController_findAll_v1",
+        "parameters": [
+          {
+            "name": "isOpen",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "offset",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restaurants returned successfully"
+          },
+          "400": {
+            "description": "Invalid query parameters"
+          }
+        },
+        "summary": "List restaurants with pagination and filtering",
+        "tags": [
+          "Restaurants"
+        ]
+      }
+    },
+    "/api/v1/restaurants/{id}": {
+      "get": {
+        "operationId": "RestaurantsController_findOne_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "404": {
+            "description": "Restaurant not found"
+          }
+        },
+        "summary": "Get restaurant by ID",
+        "tags": [
+          "Restaurants"
+        ]
+      }
+    },
+    "/api/v1/restaurants/{id}/image": {
+      "post": {
+        "operationId": "RestaurantsController_replaceImage_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Image and thumbnail saved"
+          },
+          "422": {
+            "description": "Invalid image content"
+          }
+        },
+        "summary": "Upload or replace a restaurant image",
+        "tags": [
+          "Restaurants"
+        ]
+      }
+    },
+    "/api/v1/dishes": {
+      "get": {
+        "operationId": "DishesController_findAll_v1",
+        "parameters": [
+          {
+            "name": "restaurantId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "offset",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of dishes"
+          },
+          "400": {
+            "description": "Invalid request or validation failure"
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid"
+          },
+          "403": {
+            "description": "Caller is not authorized for this operation"
+          },
+          "404": {
+            "description": "Requested resource was not found"
+          },
+          "422": {
+            "description": "Request is well-formed but violates a domain rule"
+          },
+          "500": {
+            "description": "Unexpected server failure"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all dishes",
+        "tags": [
+          "Dishes"
+        ]
+      },
+      "post": {
+        "operationId": "DishesController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDishDto"
+              },
+              "example": {
+                "name": "Example name",
+                "priceSantim": 100,
+                "restaurantId": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The created dish"
+          },
+          "400": {
+            "description": "Invalid request or validation failure"
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid"
+          },
+          "403": {
+            "description": "Caller is not authorized for this operation"
+          },
+          "404": {
+            "description": "Requested resource was not found"
+          },
+          "422": {
+            "description": "Request is well-formed but violates a domain rule"
+          },
+          "500": {
+            "description": "Unexpected server failure"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new dish",
+        "tags": [
+          "Dishes"
+        ]
+      }
+    },
+    "/api/v1/dishes/{id}": {
+      "get": {
+        "operationId": "DishesController_findOne_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The dish with the given ID"
+          },
+          "400": {
+            "description": "Invalid request or validation failure"
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid"
+          },
+          "403": {
+            "description": "Caller is not authorized for this operation"
+          },
+          "404": {
+            "description": "Requested resource was not found"
+          },
+          "422": {
+            "description": "Request is well-formed but violates a domain rule"
+          },
+          "500": {
+            "description": "Unexpected server failure"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get dish by ID",
+        "tags": [
+          "Dishes"
+        ]
+      },
+      "patch": {
+        "operationId": "DishesController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDishDto"
+              },
+              "example": {
+                "name": "Example name",
+                "priceSantim": 100
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The dish was updated"
+          },
+          "403": {
+            "description": "Dish edit is not allowed"
+          },
+          "404": {
+            "description": "Dish not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a dish",
+        "tags": [
+          "Dishes"
+        ]
+      }
+    },
+    "/api/v1/dishes/{id}/image": {
+      "post": {
+        "operationId": "DishesController_replaceImage_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Image and thumbnail saved"
+          },
+          "422": {
+            "description": "Invalid image content"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Upload or replace a dish image",
+        "tags": [
+          "Dishes"
+        ]
+      }
+    },
+    "/api/v1/restaurants/{id}/dishes": {
+      "get": {
+        "operationId": "RestaurantDishesController_findDishes_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "restaurantId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "offset",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The restaurant dishes were retrieved."
+          },
+          "404": {
+            "description": "Restaurant not found"
+          }
+        },
+        "summary": "Get dishes of a restaurant",
+        "tags": [
+          "Dishes"
+        ]
+      }
+    },
+    "/api/v1/restaurants/{id}/dishes/{dishId}": {
+      "get": {
+        "operationId": "RestaurantDishesController_findDish_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "dishId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The restaurant dish was retrieved."
+          },
+          "404": {
+            "description": "Restaurant or dish not found"
+          },
+          "422": {
+            "description": "Dish does not belong to this restaurant"
+          }
+        },
+        "summary": "Get a dish from a restaurant menu",
+        "tags": [
+          "Dishes"
+        ]
+      }
+    },
+    "/api/v1/orders": {
+      "get": {
+        "operationId": "OrdersController_findAll_v1",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PENDING",
+                  "PREPARING",
+                  "READY",
+                  "DELIVERED",
+                  "CANCELLED"
+                ]
+              }
+            }
+          },
+          {
+            "name": "area",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Bole",
+                  "Kazanchis",
+                  "Piassa",
+                  "Mercato"
+                ]
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "offset",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "id",
+                  "customer",
+                  "area",
+                  "status",
+                  "restaurantId",
+                  "totalSantim"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns a paginated list of orders."
+          },
+          "400": {
+            "description": "Invalid query parameters."
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Get all orders",
+        "tags": [
+          "Orders"
+        ]
+      },
+      "post": {
+        "operationId": "OrdersController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderDto"
+              },
+              "example": {
+                "customer": "Customer Example",
+                "phone": "+251911111111",
+                "area": "Bole",
+                "restaurantId": 1,
+                "isScheduled": true,
+                "scheduledFor": "example",
+                "lines": [
+                  {
+                    "dishId": 1,
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The order has been successfully created."
+          },
+          "400": {
+            "description": "Invalid order data."
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Create a new order",
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "operationId": "OrdersController_findOne_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Returns the order with the given ID."
+          },
+          "404": {
+            "description": "Order not found."
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Get order by ID",
+        "tags": [
+          "Orders"
+        ]
+      },
+      "delete": {
+        "operationId": "OrdersController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The order has been successfully deleted."
+          },
+          "404": {
+            "description": "Order not found."
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Delete order",
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/api/v1/orders/{id}/status": {
+      "patch": {
+        "operationId": "OrdersController_updateStatus_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStatusDto"
+              },
+              "example": {
+                "status": "PENDING"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The order status has been successfully updated."
+          },
+          "404": {
+            "description": "Order not found."
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Update order status",
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/api/v1/orders/{id}/cancel": {
+      "patch": {
+        "operationId": "OrdersController_cancel_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The order was cancelled."
+          },
+          "400": {
+            "description": "Invalid request or validation failure"
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid"
+          },
+          "403": {
+            "description": "Caller is not authorized for this operation"
+          },
+          "404": {
+            "description": "Requested resource was not found"
+          },
+          "422": {
+            "description": "Request is well-formed but violates a domain rule"
+          },
+          "500": {
+            "description": "Unexpected server failure"
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Cancel an order",
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/api/v1/restaurants/{id}/orders": {
+      "get": {
+        "operationId": "RestaurantOrdersController_findOrders_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PENDING",
+                  "PREPARING",
+                  "READY",
+                  "DELIVERED",
+                  "CANCELLED"
+                ]
+              }
+            }
+          },
+          {
+            "name": "area",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Bole",
+                  "Kazanchis",
+                  "Piassa",
+                  "Mercato"
+                ]
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "offset",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "id",
+                  "customer",
+                  "area",
+                  "status",
+                  "restaurantId",
+                  "totalSantim"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The orders have been successfully retrieved."
+          },
+          "404": {
+            "description": "Restaurant not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get orders of a restaurant",
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/api/v1/support-messages": {
+      "post": {
+        "operationId": "SupportMessagesController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSupportMessageDto"
+              },
+              "example": {
+                "message": "example",
+                "customerName": "Customer Example",
+                "phone": "+251911111111"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Accepted immediately; poll the returned id for classification status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportMessageResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure"
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid"
+          },
+          "403": {
+            "description": "Caller is not authorized for this operation"
+          },
+          "404": {
+            "description": "Requested resource was not found"
+          },
+          "422": {
+            "description": "Request is well-formed but violates a domain rule"
+          },
+          "500": {
+            "description": "Unexpected server failure"
+          }
+        },
+        "summary": "Submit a support message for asynchronous triage",
+        "tags": [
+          "Support"
+        ]
+      }
+    },
+    "/api/v1/support-messages/{id}": {
+      "get": {
+        "operationId": "SupportMessagesController_findOne_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportMessageResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure"
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid"
+          },
+          "403": {
+            "description": "Caller is not authorized for this operation"
+          },
+          "404": {
+            "description": "Requested resource was not found"
+          },
+          "422": {
+            "description": "Request is well-formed but violates a domain rule"
+          },
+          "500": {
+            "description": "Unexpected server failure"
+          }
+        },
+        "summary": "Get a support triage result by its unguessable id",
+        "tags": [
+          "Support"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Addis Eats API",
+    "description": "A real, order-ready Addis Eats API for restaurants, dishes, delivery orders, and JWT-authenticated users.",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "App",
+      "description": ""
+    },
+    {
+      "name": "Auth",
+      "description": ""
+    },
+    {
+      "name": "Restaurants",
+      "description": ""
+    },
+    {
+      "name": "Dishes",
+      "description": ""
+    },
+    {
+      "name": "Orders",
+      "description": ""
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "RefreshDto": {
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      },
+      "CreateDishDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "priceSantim": {
+            "type": "number"
+          },
+          "restaurantId": {
+            "type": "number",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "name",
+          "priceSantim",
+          "restaurantId"
+        ]
+      },
+      "UpdateDishDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "priceSantim": {
+            "type": "number"
+          }
+        }
+      },
+      "OrderLineDto": {
+        "type": "object",
+        "properties": {
+          "dishId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "dishId",
+          "quantity"
+        ]
+      },
+      "CreateOrderDto": {
+        "type": "object",
+        "properties": {
+          "customer": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "phone": {
+            "type": "string"
+          },
+          "area": {
+            "type": "string",
+            "enum": [
+              "Bole",
+              "Kazanchis",
+              "Piassa",
+              "Mercato"
+            ]
+          },
+          "restaurantId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "isScheduled": {
+            "type": "boolean"
+          },
+          "scheduledFor": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "lines": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLineDto"
+            }
+          }
+        },
+        "required": [
+          "customer",
+          "phone",
+          "area",
+          "restaurantId",
+          "isScheduled",
+          "lines"
+        ]
+      },
+      "UpdateStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "PREPARING",
+              "READY",
+              "DELIVERED",
+              "CANCELLED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "CreateSupportMessageDto": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 2000
+          },
+          "customerName": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Redacted before triage; never stored or sent to the classifier."
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Redacted before triage; never stored or sent to the classifier."
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "TriageResultDto": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "enum": [
+              "ORDER",
+              "DELIVERY",
+              "PAYMENT",
+              "FOOD_QUALITY",
+              "ACCOUNT",
+              "OTHER"
+            ],
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "category",
+          "confidence"
+        ]
+      },
+      "SupportMessageResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PENDING",
+              "CLASSIFIED",
+              "FALLBACK"
+            ],
+            "type": "string"
+          },
+          "result": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TriageResultDto"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "result",
+          "createdAt"
+        ]
+      }
+    }
+  }
+}

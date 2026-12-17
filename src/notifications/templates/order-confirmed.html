@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your Addis Eats order is confirmed</title>
+  </head>
+  <body style="margin:0;background:#f4f6f8;color:#18212b;font-family:Arial,Helvetica,sans-serif;line-height:1.55">
+    <main style="box-sizing:border-box;max-width:600px;margin:32px auto;padding:32px;background:#fff;border-radius:16px">
+      <header style="margin-bottom:28px">
+        <p style="margin:0;color:#16845b;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Addis Eats</p>
+        <h1 style="margin:10px 0 0;font-size:26px;line-height:1.2">Your order is confirmed</h1>
+      </header>
+      <p>Hi {{customerName}},</p>
+      <p>{{restaurantName}} has received your order. We’ll keep you updated as it’s prepared.</p>
+      <section aria-label="Order details" style="margin:24px 0;padding:20px;background:#f7faf8;border:1px solid #e3eee8;border-radius:12px">
+        <p style="margin:0 0 12px"><strong>Order:</strong> #{{orderId}}</p>
+        <p style="margin:0 0 12px"><strong>Restaurant:</strong> {{restaurantName}}</p>
+        <p style="margin:0 0 12px"><strong>Delivery area:</strong> {{area}}</p>
+        <p style="margin:0"><strong>Total:</strong> {{totalEtb}}</p>
+      </section>
+      <p><a href="{{orderUrl}}" style="display:inline-block;padding:12px 18px;background:#16845b;color:#fff;text-decoration:none;border-radius:8px;font-weight:700">View your order</a></p>
+      <footer style="margin-top:28px;padding-top:18px;border-top:1px solid #e8ecef;color:#66717c;font-size:13px">
+        <p style="margin:0">Thank you for ordering with Addis Eats.</p>
+      </footer>
+    </main>
+  </body>
+</html>

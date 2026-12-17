@@ -1,0 +1,15 @@
+{
+  "info": { "name": "Close-build interesting authorization cells", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    { "name": "Guest read public restaurants", "request": { "method": "GET", "url": "{{baseUrl}}/restaurants" } },
+    { "name": "Guest read public dishes", "request": { "method": "GET", "url": "{{baseUrl}}/dishes" } },
+    { "name": "Customer update dish forbidden", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/dishes/1", "body": { "mode": "raw", "raw": "{\"name\":\"Updated\"}" } } },
+    { "name": "Staff update own dish", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{staffToken}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/dishes/1", "body": { "mode": "raw", "raw": "{\"name\":\"Updated\"}" } } },
+    { "name": "Staff update cross-restaurant dish forbidden", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{staffToken}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/dishes/3", "body": { "mode": "raw", "raw": "{\"name\":\"Updated\"}" } } },
+    { "name": "Customer read own order", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }], "url": "{{baseUrl}}/orders/1" } },
+    { "name": "Customer read another customer's order", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }], "url": "{{baseUrl}}/orders/2" } },
+    { "name": "Courier cancel order forbidden", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{courierToken}}" }], "url": "{{baseUrl}}/orders/1/cancel" } },
+    { "name": "Staff update order status", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{staffToken}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/orders/1/status", "body": { "mode": "raw", "raw": "{\"status\":\"CANCELLED\"}" } } },
+    { "name": "Admin update cross-restaurant dish", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/dishes/3", "body": { "mode": "raw", "raw": "{\"name\":\"Admin update\"}" } } }
+  ]
+}

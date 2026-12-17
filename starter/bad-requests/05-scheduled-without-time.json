@@ -1,0 +1,8 @@
+{
+  "customer": "Selam",
+  "phone": "0912345678",
+  "area": "Bole",
+  "restaurantId": 1,
+  "isScheduled": true,
+  "lines": [{ "dishId": 1, "quantity": 1 }]
+}

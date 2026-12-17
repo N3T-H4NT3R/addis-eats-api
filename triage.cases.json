@@ -1,0 +1,22 @@
+[
+  { "message": "TeleBirr charged me twice for the same order.", "expected": "PAYMENT" },
+  { "message": "I need a refund for the payment that went through after cancellation.", "expected": "PAYMENT" },
+  { "message": "My card payment was declined at checkout.", "expected": "PAYMENT" },
+  { "message": "ክፍያው ሁለት ጊዜ ተቀነሰ።", "expected": "PAYMENT" },
+  { "message": "The courier is late and my delivery has not arrived.", "expected": "DELIVERY" },
+  { "message": "Where is my delivery? It was due an hour ago.", "expected": "DELIVERY" },
+  { "message": "The driver cannot find my address.", "expected": "DELIVERY" },
+  { "message": "ምግቤ እስካሁን አልደረሰም።", "expected": "DELIVERY" },
+  { "message": "My meal arrived cold and the food quality was poor.", "expected": "FOOD_QUALITY" },
+  { "message": "The dish was spoiled and tasted wrong.", "expected": "FOOD_QUALITY" },
+  { "message": "I received the wrong food in my order.", "expected": "FOOD_QUALITY" },
+  { "message": "ምግቡ ቀዝቃዛ ነበር እና ጣዕሙ መጥፎ ነው።", "expected": "FOOD_QUALITY" },
+  { "message": "I cannot log in because I forgot my password.", "expected": "ACCOUNT" },
+  { "message": "Please help me update my account profile.", "expected": "ACCOUNT" },
+  { "message": "My account is locked after several login attempts.", "expected": "ACCOUNT" },
+  { "message": "ወደ መለያዬ መግባት አልቻልኩም።", "expected": "ACCOUNT" },
+  { "message": "Please cancel my order before the restaurant starts cooking.", "expected": "ORDER" },
+  { "message": "I want to change the items in my order.", "expected": "ORDER" },
+  { "message": "Can you send me the receipt for my order?", "expected": "ORDER" },
+  { "message": "እባክዎ ትዕዛዜን ሰርዙ።", "expected": "ORDER" }
+]

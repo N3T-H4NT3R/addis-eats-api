@@ -1,0 +1,23 @@
+@baseUrl = http://localhost:3000/api
+
+### List all dishes
+GET {{baseUrl}}/dishes
+
+### Get a dish by id
+GET {{baseUrl}}/dishes/1
+
+### Get a missing dish by id
+GET {{baseUrl}}/dishes/999
+
+### Filter by restaurant
+GET {{baseUrl}}/dishes?restaurantId=1
+
+### Create a dish
+POST {{baseUrl}}/dishes
+Content-Type: application/json
+
+{
+  "name": "Injera",
+  "priceSantim": 2500,
+  "restaurantId": 1
+}

@@ -1,0 +1,5 @@
+{
+  "email": "mass-assignment@attack.test",
+  "password": "SafePassword123!",
+  "roles": ["admin"]
+}

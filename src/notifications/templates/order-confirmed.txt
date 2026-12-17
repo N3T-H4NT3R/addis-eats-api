@@ -1,0 +1,14 @@
+ADDIS EATS — YOUR ORDER IS CONFIRMED
+
+Hi {{customerName}},
+
+{{restaurantName}} has received your order. We’ll keep you updated as it’s prepared.
+
+Order: #{{orderId}}
+Restaurant: {{restaurantName}}
+Delivery area: {{area}}
+Total: {{totalEtb}}
+
+View your order: {{orderUrl}}
+
+Thank you for ordering with Addis Eats.

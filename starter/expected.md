@@ -1,0 +1,12 @@
+01-customer-too-short.json 400
+02-invalid-telebirr.json 400
+03-invalid-area.json 400
+04-invalid-restaurant-id.json 400
+05-scheduled-without-time.json 400
+06-invalid-nested-dish-id.json 400
+07-invalid-quantity.json 400
+08-client-total-not-allowed.json 400
+09-missing-restaurant.json 404
+10-closed-restaurant.json 409
+11-missing-dish.json 404
+12-dish-not-on-restaurant-menu.json 422

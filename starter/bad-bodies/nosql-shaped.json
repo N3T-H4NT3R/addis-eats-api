@@ -1,0 +1,4 @@
+{
+  "email": { "$gt": "" },
+  "password": "SafePassword123!"
+}

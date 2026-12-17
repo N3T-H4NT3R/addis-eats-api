@@ -1,0 +1,68 @@
+@baseUrl = http://localhost:3000/api
+
+### List all dishes
+GET {{baseUrl}}/dishes
+
+### Get a dish
+GET {{baseUrl}}/dishes/1
+
+### Get a missing dish (404)
+GET {{baseUrl}}/dishes/999
+
+### Filter dishes by restaurant
+GET {{baseUrl}}/dishes?restaurantId=1
+
+### Create a dish
+POST {{baseUrl}}/dishes
+Content-Type: application/json
+
+{
+  "name": "Injera",
+  "priceSantim": 2500,
+  "restaurantId": 1
+}
+
+### List orders (default page: 20 of 14)
+GET {{baseUrl}}/orders
+
+### Page one, five items (total still 14)
+GET {{baseUrl}}/orders?limit=5
+
+### Page two, the next five
+GET {{baseUrl}}/orders?limit=5&offset=5
+
+### limit over the @Max(50) cap -> 400
+GET {{baseUrl}}/orders?limit=999
+
+### filter by area
+GET {{baseUrl}}/orders?area=Bole
+
+### unknown area -> 400
+GET {{baseUrl}}/orders?area=Adama
+
+### filter by status
+GET {{baseUrl}}/orders?status=PENDING
+
+### only pending orders (static route, above /:id)
+GET {{baseUrl}}/orders/pending
+
+### one order
+GET {{baseUrl}}/orders/1
+
+### missing order -> 404
+GET {{baseUrl}}/orders/999
+
+### update an order's status
+PATCH {{baseUrl}}/orders/1/status
+Content-Type: application/json
+
+{ "status": "PREPARING" }
+
+### delete an order -> 204, empty body
+DELETE {{baseUrl}}/orders/1
+
+### orders of one restaurant (parent validated first)
+GET {{baseUrl}}/restaurants/1/orders
+
+### orders of a missing restaurant -> 404, not []
+GET {{baseUrl}}/restaurants/99/orders

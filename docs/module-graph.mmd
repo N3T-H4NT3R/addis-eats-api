@@ -1,0 +1,16 @@
+flowchart TD
+  App[AppModule] --> Auth[AuthModule]
+  App --> Restaurants[RestaurantsModule]
+  App --> Dishes[DishesModule]
+  App --> Payments[PaymentsModule]
+  App --> Orders[OrdersModule]
+  App --> Support[SupportMessagesModule]
+  App --> Jobs[NotificationsJobsModule]
+  Orders --> Restaurants
+  Orders --> Dishes
+  Orders --> Notifications[NotificationsModule]
+  Orders --> Events[EventEmitter]
+  Support --> Jobs
+  Jobs --> Redis[(Redis / BullMQ)]
+  Auth --> Users[UsersModule]
+  Orders -.-> Auth

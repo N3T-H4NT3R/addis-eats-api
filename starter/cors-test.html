@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Day 63 CORS probe</title>
+  </head>
+  <body>
+    <h1>Day 63 CORS probe</h1>
+    <p>Serve this file from an origin included in <code>CORS_ORIGINS</code>.</p>
+    <button id="probe" type="button">Request restaurant catalog</button>
+    <pre id="result" aria-live="polite">Click to probe the API.</pre>
+    <script>
+      document.querySelector('#probe').addEventListener('click', async () => {
+        const result = document.querySelector('#result');
+        try {
+          const response = await fetch('http://localhost:3000/api/v1/restaurants', {
+            credentials: 'include',
+          });
+          result.textContent = `${response.status}\n${await response.text()}`;
+        } catch (error) {
+          result.textContent = `Browser blocked the cross-origin request: ${error.message}`;
+        }
+      });
+    </script>
+  </body>
+</html>
